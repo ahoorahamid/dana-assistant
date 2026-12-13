@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DANA - دستیار هوشمند شخصی اهورا</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --surface: #fffdf9;
+      --surface-2: #efe8dc;
+      --surface-3: #e4dac9;
+      --text: #221f1b;
+      --muted: #696055;
+      --border: #ddd2c0;
+      --accent: #1d5c4b;
+      --accent-hover: #15473a;
+      --accent-soft: #e3f0eb;
+      --warm: #b55d2b;
+      --warm-soft: #faece3;
+      --danger: #a8322d;
+      --danger-soft: #fce8e7;
+      --shadow: 0 10px 28px rgba(34, 31, 27, 0.06);
+    }
+
+    body.focus-night {
+      --bg: #151412;
+      --surface: #1e1c19;
+      --surface-2: #272420;
+      --surface-3: #322e29;
+      --text: #f3ede2;
+      --muted: #b5aa9a;
+      --border: #3a352f;
+      --accent: #39997e;
+      --accent-hover: #2d7e67;
+      --accent-soft: rgba(57, 153, 126, 0.16);
+      --warm: #de7d43;
+      --warm-soft: rgba(222, 125, 67, 0.16);
+      --danger: #e0635d;
+      --danger-soft: rgba(224, 99, 93, 0.16);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      line-height: 1.65;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .subcard {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-radius: 0.85rem;
+      transition: background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-warm {
+      background-color: var(--warm);
+      color: #ffffff;
+      border-radius: 0.85rem;
+      transition: opacity 0.2s ease, transform 0.12s ease;
+    }
+
+    .btn-warm:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-3);
+    }
+
+    .lang-pill-active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      display: inline-block;
+      animation: pulseAnim 1.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseAnim {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    .muted-text {
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body class="min-h-screen p-3 sm:p-6">
+  <div class="max-w-4xl mx-auto space-y-4 sm:space-y-6">
+    <!-- Top Header & 180-Day Countdown Card -->
+    <header class="card p-4 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight">DANA - دستیار هوشمند شخصی اهورا</h1>
+            <span id="countdownBadge" class="text-xs sm:text-sm font-semibold px-3 py-1 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">
+              روز ۱ از ۱۸۰
+            </span>
+          </div>
+          <p id="countdownSubtext" class="text-xs sm:text-sm muted-text">
+            شمارش معکوس مسیر ۱۸۰ روزه و برنامه‌ریزی منظم روزانه برای حرکت هدفمند به سمت آلمان.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <button id="nightModeBtn" type="button" class="btn-secondary px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center gap-2">
+            <span id="nightModeIcon">🌙</span>
+            <span id="nightModeLabel">حالت شب و تمرکز</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Countdown Progress & Start Date Config -->
+      <div class="mt-4 pt-4 border-t flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" style="border-color: var(--border);">
+        <div class="flex-1 space-y-1.5">
+          <div class="flex justify-between text-xs muted-text">
+            <span id="dayCounterText">روز سپری‌شده: ۰ از ۱۸۰ روز</span>
+            <span id="remainingDaysText">۱۸۰ روز باقی‌مانده</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: var(--surface-3);">
+            <div id="countdownBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--accent);"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs sm:text-sm">
+          <label for="startDateInput" class="muted-text whitespace-nowrap">تاریخ شروع:</label>
+          <input id="startDateInput" type="date" class="btn-secondary px-2.5 py-1.5 text-xs sm:text-sm" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Voice & Language Control Card -->
+    <section class="card p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">کنترل صدا، زبان و گفت‌وگو</h2>
+          <p class="text-xs sm:text-sm muted-text">پشتیبانی از فارسی (`fa-IR`)، آلمانی (`de-DE`) و انگلیسی (`en-US`) با تشخیص خودکار صداهای سیستم</p>
+        </div>
+
+        <div class="flex items-center gap-2 self-start md:self-center px-3 py-1.5 rounded-full text-xs font-medium subcard">
+          <span id="statusDot" class="pulse-dot" style="background-color: var(--accent);"></span>
+          <span id="speechStatusText">آماده به کار</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <button id="micBtn" type="button" class="btn-primary px-4 py-3 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
+          <span>🎙️</span>
+          <span id="micBtnText">صحبت صوتی (میکروفون)</span>
+        </button>
+
+        <button id="liveModeBtn" type="button" class="btn-secondary px-4 py-3 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
+          <span>🔄</span>
+          <span id="liveModeText">گفت‌وگوی زنده: خاموش</span>
+        </button>
+
+        <button id="routineBtn" type="button" class="btn-warm px-4 py-3 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
+          <span>⏰</span>
+          <span>بیدارباش ۵ صبح</span>
+        </button>
+
+        <button id="stopSpeechBtn" type="button" class="btn-secondary px-4 py-3 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2" style="color: var(--danger);">
+          <span>⏹️</span>
+          <span>توقف صدا</span>
+        </button>
+      </div>
+
+      <!-- Explicit Language Selector (fa-IR, de-DE, en-US) -->
+      <div class="subcard p-3.5 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-semibold">انتخاب زبان فعال (رابط، تمرین و پخش صدا):</span>
+          <span id="activeLangBadge" class="text-xs font-medium px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">
+            فارسی (fa-IR)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" role="group" aria-label="انتخاب زبان">
+          <button type="button" data-lang="fa-IR" class="lang-btn btn-secondary px-3.5 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-between">
+            <span>🇮🇷 فارسی</span>
+            <span class="opacity-75 text-xs">fa-IR</span>
+          </button>
+
+          <button type="button" data-lang="de-DE" class="lang-btn btn-secondary px-3.5 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-between">
+            <span>🇩🇪 آلمانی</span>
+            <span class="opacity-75 text-xs">de-DE</span>
+          </button>
+
+          <button type="button" data-lang="en-US" class="lang-btn btn-secondary px-3.5 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-between">
+            <span>🇺🇸 انگلیسی</span>
+            <span class="opacity-75 text-xs">en-US</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Voice Selector & Test/Replay Controls -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+        <div class="lg:col-span-6 space-y-1.5">
+          <label for="voiceSelect" class="block text-xs sm:text-sm font-semibold">صدای خروجی (speechSynthesis):</label>
+          <select id="voiceSelect" class="w-full btn-secondary px-3 py-2.5 text-xs sm:text-sm">
+            <option value="auto">انتخاب خودکار بهترین صدای موجود</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-3">
+          <button id="testVoiceBtn" type="button" class="w-full btn-secondary px-3.5 py-2.5 text-xs sm:text-sm font-semibold">
+            🔊 تست صدا
+          </button>
+        </div>
+
+        <div class="lg:col-span-3">
+          <button id="replayLastBtn" type="button" class="w-full btn-secondary px-3.5 py-2.5 text-xs sm:text-sm font-semibold">
+            🔁 پخش آخرین پاسخ
+          </button>
+        </div>
+      </div>
+
+      <!-- Diagnostic Banner for Missing fa-IR or Engine Availability -->
+      <div id="voiceDiagnosticBox" class="p-3.5 rounded-xl text-xs sm:text-sm space-y-1 border" style="background-color: var(--warm-soft); border-color: var(--warm); color: var(--text);">
+        <div class="font-bold flex items-center gap-1.5" style="color: var(--warm);">
+          <span>ℹ️</span>
+          <span id="diagnosticTitle">وضعیت موتور صوتی دستگاه</span>
+        </div>
+        <p id="diagnosticMessage" class="muted-text leading-relaxed">
+          در حال بررسی صداهای نصب‌شده روی مرورگر و سیستم‌عامل...
+        </p>
+      </div>
+    </section>
+
+    <!-- 5:00 AM Routine & Multi-Lingual Voice Practice -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+      <!-- 5:00 AM Morning Routine Card -->
+      <div class="card p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">روال صبحگاهی ۵:۰۰ صبح</h2>
+            <p class="text-xs muted-text">نظم روزانه برای بدن، ذهن و زبان</p>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background-color: var(--warm-soft); color: var(--warm);">
+            05:00 AM
+          </span>
+        </div>
+
+        <div id="routineChecklist" class="space-y-2">
+          <!-- Populated by JS with localStorage persistence -->
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-2">
+          <button id="speakRoutineBtn" type="button" class="btn-warm px-3.5 py-2 text-xs sm:text-sm font-medium">
+            📢 خواندن یادآور ۵ صبح
+          </button>
+          <button id="resetRoutineBtn" type="button" class="btn-secondary px-3.5 py-2 text-xs sm:text-sm font-medium">
+            ریست تیک‌های امروز
+          </button>
+        </div>
+      </div>
+
+      <!-- Assistant Response & Voice / Text Input Card -->
+      <div class="card p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">پاسخ دانا و تمرین مکالمه</h2>
+            <p id="practiceSubtitle" class="text-xs muted-text">عبارت تمرینی و پاسخ‌ها متناسب با زبان انتخاب‌شده</p>
+          </div>
+          <button id="samplePromptBtn" type="button" class="btn-secondary px-3 py-1.5 text-xs font-medium">
+            ✨ جمله تمرینی
+          </button>
+        </div>
+
+        <div class="subcard p-3.5 space-y-2 min-h-[120px]">
+          <div class="flex items-center justify-between text-xs muted-text">
+            <span>آخرین پاسخ DANA:</span>
+            <span id="lastResponseLang">fa-IR</span>
+          </div>
+          <p id="lastResponseText" class="text-sm font-medium whitespace-pre-line">
+            سلام اهورا! من دانا هستم. زبان دلخواهت (فارسی، آلمانی یا انگلیسی) را انتخاب کن تا با هم تمرین کنیم یا روال ۵ صبح را مرور کنیم.
+          </p>
+        </div>
+
+        <form id="chatForm" class="space-y-2.5">
+          <textarea id="userInput" rows="2" placeholder="پیام یا جمله تمرینی خود را بنویسید یا با میکروفون بگویید..." class="w-full subcard p-3 text-xs sm:text-sm focus:outline-none"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span id="transcriptPreview" class="text-xs muted-text truncate">تشخیص گفتار: آماده</span>
+            <button type="submit" class="btn-primary px-4 py-2 text-xs sm:text-sm font-semibold shrink-0">
+              ارسال و پخش پاسخ
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Multi-Lingual Notes Card -->
+    <section class="card p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">یادداشت‌های چندزبانه مهاجرت و زبان</h2>
+          <p class="text-xs muted-text">ذخیره خودکار در مرورگر (`localStorage`) همراه با قابلیت شنیدن هر یادداشت</p>
+        </div>
+        <span id="notesCountBadge" class="text-xs font-semibold px-3 py-1 rounded-full self-start sm:self-auto" style="background-color: var(--surface-2);">
+          ۰ یادداشت
+        </span>
+      </div>
+
+      <form id="noteForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <input id="noteTitleInput" type="text" placeholder="عنوان یا واژه / جمله..." class="sm:col-span-4 subcard px-3 py-2.5 text-xs sm:text-sm focus:outline-none" />
+        <input id="noteBodyInput" type="text" placeholder="توضیح، ترجمه یا نکته مهم..." class="sm:col-span-5 subcard px-3 py-2.5 text-xs sm:text-sm focus:outline-none" />
+        <select id="noteLangSelect" class="sm:col-span-1 btn-secondary px-2 py-2.5 text-xs font-semibold">
+          <option value="fa-IR">FA</option>
+          <option value="de-DE">DE</option>
+          <option value="en-US">EN</option>
+        </select>
+        <button type="submit" class="sm:col-span-2 btn-primary px-3 py-2.5 text-xs sm:text-sm font-semibold">
+          + ذخیره
+        </button>
+      </form>
+
+      <div id="notesList" class="space-y-2.5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Toast / Message Box (No alert/confirm used) -->
+    <div id="toastBanner" class="hidden fixed bottom-4 left-4 right-4 sm:right-auto sm:left-6 sm:max-w-md card p-3.5 text-xs sm:text-sm font-medium z-50 border" style="border-color: var(--accent);">
+      <div class="flex items-center justify-between gap-3">
+        <span id="toastText"></span>
+        <button id="toastCloseBtn" type="button" class="text-xs underline opacity-75">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'dana_assistant_ahoora_v1';
+      const TOTAL_DAYS = 180;
+
+      const LANG_CONFIG = {
+        'fa-IR': {
+          label: 'فارسی (fa-IR)',
+          short: 'FA',
+          dir: 'rtl',
+          testSample: 'سلام اهورا، این یک تست صدای فارسی در دستیار دانا است.',
+          routineReminder: 'یادآور ۵ صبح: بیدار شو، ورزش کن، زبان بخوان، صبحانه بخور و با تمرکز شروع کن.',
+          practicePrompt: 'امروز در مسیر ۱۸۰ روزه چه گام کوچکی برای زبان آلمانی یا آمادگی مهاجرت برمی‌داری؟',
+          defaultReply: (input) => `یادداشت شد: «${input}». در مسیر ۱۸۰ روزه، استمرار روزانه مهم‌تر از سرعت لحظه‌ای است.`
+        },
+        'de-DE': {
+          label: 'آلمانی (de-DE)',
+          short: 'DE',
+          dir: 'ltr',
+          testSample: 'Hallo Ahoora, das ist ein Sprachtest für deinen persönlichen Assistenten DANA.',
+          routineReminder: '5 Uhr Morgenroutine: Aufstehen, Sport machen, Deutsch lernen, frühstücken und fokussiert starten.',
+          practicePrompt: 'Wie heißt du und warum möchtest du nach Deutschland gehen?',
+          defaultReply: (input) => `Guter Satz! Du hast gesagt: "${input}". Lass uns weiter auf Deutsch üben.`
+        },
+        'en-US': {
+          label: 'انگلیسی (en-US)',
+          short: 'EN',
+          dir: 'ltr',
+          testSample: 'Hello Ahoora, this is a voice test for your personal assistant DANA.',
+          routineReminder: '5 AM routine reminder: Wake up, exercise, study languages, have breakfast, and stay focused.',
+          practicePrompt: 'What is one concrete step you completed today for your 180-day plan?',
+          defaultReply: (input) => `Got it: "${input}". Steady daily habits build unstoppable momentum.`
+        }
+      };
+
+      const DEFAULT_ROUTINE_ITEMS = [
+        { id: 'r1', text: 'بیدار شدن راس ساعت ۵:۰۰ صبح و نوشیدن آب', done: false },
+        { id: 'r2', text: 'ورزش و کشش بدن به مدت ۲۰ تا ۳۰ دقیقه', done: false },
+        { id: 'r3', text: 'تمرین زبان آلمانی / انگلیسی (واژگان و مکالمه)', done: false },
+        { id: 'r4', text: 'صبحانه سالم و مرور اولویت‌های ۱۸۰ روزه', done: false }
+      ];
+
+      const DEFAULT_NOTES = [
+        {
+          id: 'n1',
+          title: 'جمله تمرینی آلمانی',
+          body: 'Ich lerne jeden Tag ein bisschen Deutsch für mein Ziel.',
+          lang: 'de-DE'
+        },
+        {
+          id: 'n2',
+          title: 'قانون ۵ صبح',
+          body: 'ساعت طلایی ابتدای روز بدون شبکه‌های اجتماعی؛ تمرکز روی زبان و هدف.',
+          lang: 'fa-IR'
+        }
+      ];
+
+      function getTodayISO() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            return {
+              startDate: getTodayISO(),
+              lang: 'fa-IR',
+              selectedVoiceURI: 'auto',
+              nightMode: false,
+              liveMode: false,
+              lastResponse: 'سلام اهورا! من دانا هستم. زبان دلخواهت (فارسی، آلمانی یا انگلیسی) را انتخاب کن تا با هم تمرین کنیم یا روال ۵ صبح را مرور کنیم.',
+              lastResponseLang: 'fa-IR',
+              routine: DEFAULT_ROUTINE_ITEMS,
+              notes: DEFAULT_NOTES
+            };
+          }
+          const parsed = JSON.parse(raw);
+          return {
+            startDate: parsed.startDate || getTodayISO(),
+            lang: LANG_CONFIG[parsed.lang] ? parsed.lang : 'fa-IR',
+            selectedVoiceURI: parsed.selectedVoiceURI || 'auto',
+            nightMode: Boolean(parsed.nightMode),
+            liveMode: Boolean(parsed.liveMode),
+            lastResponse: parsed.lastResponse || '',
+            lastResponseLang: LANG_CONFIG[parsed.lastResponseLang] ? parsed.lastResponseLang : 'fa-IR',
+            routine: Array.isArray(parsed.routine) && parsed.routine.length ? parsed.routine : DEFAULT_ROUTINE_ITEMS,
+            notes: Array.isArray(parsed.notes) ? parsed.notes : DEFAULT_NOTES
+          };
+        } catch (err) {
+          console.error('Error loading state:', err);
+          return {
+            startDate: getTodayISO(),
+            lang: 'fa-IR',
+            selectedVoiceURI: 'auto',
+            nightMode: false,
+            liveMode: false,
+            lastResponse: '',
+            lastResponseLang: 'fa-IR',
+            routine: DEFAULT_ROUTINE_ITEMS,
+            notes: DEFAULT_NOTES
+          };
+        }
+      }
+
+      let state = loadState();
+      let availableVoices = [];
+      let isListening = false;
+      let recognition = null;
+      let toastTimeout = null;
+
+      // DOM References
+      const els = {
+        countdownBadge: document.getElementById('countdownBadge'),
+        countdownSubtext: document.getElementById('countdownSubtext'),
+        dayCounterText: document.getElementById('dayCounterText'),
+        remainingDaysText: document.getElementById('remainingDaysText'),
+        countdownBar: document.getElementById('countdownBar'),
+        startDateInput: document.getElementById('startDateInput'),
+        nightModeBtn: document.getElementById('nightModeBtn'),
+        nightModeIcon: document.getElementById('nightModeIcon'),
+        nightModeLabel: document.getElementById('nightModeLabel'),
+        statusDot: document.getElementById('statusDot'),
+        speechStatusText: document.getElementById('speechStatusText'),
+        micBtn: document.getElementById('micBtn'),
+        micBtnText: document.getElementById('micBtnText'),
+        liveModeBtn: document.getElementById('liveModeBtn'),
+        liveModeText: document.getElementById('liveModeText'),
+        routineBtn: document.getElementById('routineBtn'),
+        stopSpeechBtn: document.getElementById('stopSpeechBtn'),
+        activeLangBadge: document.getElementById('activeLangBadge'),
+        langBtns: Array.from(document.querySelectorAll('.lang-btn')),
+        voiceSelect: document.getElementById('voiceSelect'),
+        testVoiceBtn: document.getElementById('testVoiceBtn'),
+        replayLastBtn: document.getElementById('replayLastBtn'),
+        voiceDiagnosticBox: document.getElementById('voiceDiagnosticBox'),
+        diagnosticTitle: document.getElementById('diagnosticTitle'),
+        diagnosticMessage: document.getElementById('diagnosticMessage'),
+        routineChecklist: document.getElementById('routineChecklist'),
+        speakRoutineBtn: document.getElementById('speakRoutineBtn'),
+        resetRoutineBtn: document.getElementById('resetRoutineBtn'),
+        lastResponseText: document.getElementById('lastResponseText'),
+        lastResponseLang: document.getElementById('lastResponseLang'),
+        samplePromptBtn: document.getElementById('samplePromptBtn'),
+        chatForm: document.getElementById('chatForm'),
+        userInput: document.getElementById('userInput'),
+        transcriptPreview: document.getElementById('transcriptPreview'),
+        noteForm: document.getElementById('noteForm'),
+        noteTitleInput: document.getElementById('noteTitleInput'),
+        noteBodyInput: document.getElementById('noteBodyInput'),
+        noteLangSelect: document.getElementById('noteLangSelect'),
+        notesList: document.getElementById('notesList'),
+        notesCountBadge: document.getElementById('notesCountBadge'),
+        toastBanner: document.getElementById('toastBanner'),
+        toastText: document.getElementById('toastText'),
+        toastCloseBtn: document.getElementById('toastCloseBtn')
+      };
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('Error saving state:', err);
+        }
+      }
+
+      function showToast(msg) {
+        if (!els.toastBanner || !els.toastText) return;
+        els.toastText.textContent = msg;
+        els.toastBanner.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          els.toastBanner.classList.add('hidden');
+        }, 4200);
+      }
+
+      function setStatus(text, activeColor) {
+        els.speechStatusText.textContent = text;
+        els.statusDot.style.backgroundColor = activeColor || 'var(--accent)';
+      }
+
+      // 180-Day Countdown Logic
+      function renderCountdown() {
+        els.startDateInput.value = state.startDate;
+        const start = new Date(state.startDate + 'T00:00:00');
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+        let elapsedDays = 0;
+        if (!Number.isNaN(start.getTime())) {
+          const diffMs = today.getTime() - start.getTime();
+          elapsedDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        }
+
+        const clampedElapsed = Math.max(0, Math.min(TOTAL_DAYS, elapsedDays));
+        const currentDayNumber = Math.max(1, Math.min(TOTAL_DAYS, elapsedDays + 1));
+        const remaining = Math.max(0, TOTAL_DAYS - clampedElapsed);
+        const percent = Math.round((clampedElapsed / TOTAL_DAYS) * 100);
+
+        els.countdownBadge.textContent = `روز ${currentDayNumber} از ${TOTAL_DAYS}`;
+        els.dayCounterText.textContent = `روز سپری‌شده: ${clampedElapsed} از ${TOTAL_DAYS} روز`;
+        els.remainingDaysText.textContent = `${remaining} روز باقی‌مانده`;
+        els.countdownBar.style.width = `${percent}%`;
+      }
+
+      // Night / Focus Mode
+      function applyNightMode() {
+        document.body.classList.toggle('focus-night', state.nightMode);
+        els.nightModeIcon.textContent = state.nightMode ? '☀️' : '🌙';
+        els.nightModeLabel.textContent = state.nightMode ? 'حالت روز روشن' : 'حالت شب و تمرکز';
+      }
+
+      // Language UI & Selector
+      function applyLanguageUI() {
+        const cfg = LANG_CONFIG[state.lang] || LANG_CONFIG['fa-IR'];
+        els.activeLangBadge.textContent = cfg.label;
+        els.noteLangSelect.value = state.lang;
+
+        els.langBtns.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-lang') === state.lang;
+          btn.classList.toggle('lang-pill-active', isSelected);
+        });
+
+        updateVoiceDiagnostic();
+      }
+
+      // SpeechSynthesis Voices & Diagnostic Logic
+      function refreshVoices() {
+        if (!('speechSynthesis' in window)) {
+          availableVoices = [];
+          updateVoiceDiagnostic();
+          return;
+        }
+
+        try {
+          availableVoices = window.speechSynthesis.getVoices() || [];
+        } catch (err) {
+          console.error('Error reading voices:', err);
+          availableVoices = [];
+        }
+
+        const previousSelection = state.selectedVoiceURI;
+        els.voiceSelect.innerHTML = '';
+
+        const autoOption = document.createElement('option');
+        autoOption.value = 'auto';
+        autoOption.textContent = 'انتخاب خودکار بهترین صدای موجود';
+        els.voiceSelect.appendChild(autoOption);
+
+        availableVoices.forEach((voice) => {
+          const opt = document.createElement('option');
+          opt.value = voice.voiceURI;
+          opt.textContent = `${voice.name} (${voice.lang})${voice.default ? ' — پیش‌فرض' : ''}`;
+          els.voiceSelect.appendChild(opt);
+        });
+
+        const exists = availableVoices.some((v) => v.voiceURI === previousSelection);
+        els.voiceSelect.value = exists ? previousSelection : 'auto';
+        state.selectedVoiceURI = els.voiceSelect.value;
+        saveState();
+        updateVoiceDiagnostic();
+      }
+
+      function hasNativeVoiceForLang(langCode) {
+        const prefix = langCode.split('-')[0].toLowerCase();
+        return availableVoices.some((v) => (v.lang || '').toLowerCase().startsWith(prefix));
+      }
+
+      function updateVoiceDiagnostic() {
+        if (!('speechSynthesis' in window)) {
+          els.diagnosticTitle.textContent = 'عدم پشتیبانی مرورگر از SpeechSynthesis';
+          els.diagnosticMessage.textContent = 'مرورگر فعلی از قابلیت پخش صوتی داخلی (speechSynthesis) پشتیبانی نمی‌کند. از Chrome یا Safari به‌روز استفاده کنید.';
+          return;
+        }
+
+        const hasFa = hasNativeVoiceForLang('fa-IR');
+        const hasDe = hasNativeVoiceForLang('de-DE');
+        const hasEn = hasNativeVoiceForLang('en-US');
+
+        if (state.lang === 'fa-IR' && !hasFa) {
+          els.diagnosticTitle.textContent = 'بسته صدای فارسی (fa-IR) روی دستگاه نصب نیست';
+          els.diagnosticMessage.textContent =
+            'بسیاری از سیستم‌عامل‌ها و مرورگرها بسته صدای بومی فارسی (fa-IR) ندارند و در نتیجه پخش صدای فارسی ممکن است بی‌صدا باشد. در مقابل، صداهای آلمانی (de-DE) و انگلیسی (en-US) معمولاً روی گوشی/مرورگر نصب هستند و قابل تست و تمرین می‌باشند.' +
+            ` (وضعیت فعلی: فارسی ${hasFa ? 'موجود' : 'ناموجود'} | آلمانی ${hasDe ? 'موجود' : 'ناموجود'} | انگلیسی ${hasEn ? 'موجود' : 'ناموجود'})`;
+        } else if (!hasNativeVoiceForLang(state.lang)) {
+          els.diagnosticTitle.textContent = `صدای بومی برای ${LANG_CONFIG[state.lang].label} پیدا نشد`;
+          els.diagnosticMessage.textContent =
+            `صدای مستقیم ${state.lang} در فهرست صداهای فعلی دستگاه یافت نشد؛ حالت «انتخاب خودکار بهترین صدای موجود» از نزدیک‌ترین صدای سیستم استفاده می‌کند.`;
+        } else {
+          els.diagnosticTitle.textContent = `موتور صوتی آماده (${LANG_CONFIG[state.lang].label})`;
+          els.diagnosticMessage.textContent =
+            `صدای بومی برای ${LANG_CONFIG[state.lang].label} در دسترس است. می‌توانید روی «تست صدا» بزنید یا صدای خاصی را از منوی کشویی انتخاب کنید.`;
+        }
+      }
+
+      function pickVoiceForLang(langCode) {
+        if (!availableVoices.length) return null;
+
+        if (state.selectedVoiceURI && state.selectedVoiceURI !== 'auto') {
+          const manual = availableVoices.find((v) => v.voiceURI === state.selectedVoiceURI);
+          if (manual) return manual;
+        }
+
+        const exact = availableVoices.find((v) => (v.lang || '').toLowerCase() === langCode.toLowerCase());
+        if (exact) return exact;
+
+        const prefix = langCode.split('-')[0].toLowerCase();
+        const byPrefix = availableVoices.find((v) => (v.lang || '').toLowerCase().startsWith(prefix));
+        if (byPrefix) return byPrefix;
+
+        return availableVoices[0] || null;
+      }
+
+      function stopSpeech() {
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (err) {
+            console.error('Stop speech error:', err);
+          }
+        }
+        setStatus(state.liveMode ? 'گفت‌وگوی زنده فعال' : 'آماده به کار', 'var(--accent)');
+      }
+
+      function speakText(text, langCode, trackAsLastResponse = false) {
+        const cleanText = (text || '').trim();
+        if (!cleanText) return;
+
+        const targetLang = LANG_CONFIG[langCode] ? langCode : state.lang;
+
+        if (trackAsLastResponse) {
+          state.lastResponse = cleanText;
+          state.lastResponseLang = targetLang;
+          saveState();
+          renderLastResponse();
+        }
+
+        if (!('speechSynthesis' in window)) {
+          showToast('پخش صدای مرورگر در این محیط پشتیبانی نمی‌شود.');
+          return;
+        }
+
+        try {
+          window.speechSynthesis.cancel();
+
+          const utterance = new SpeechSynthesisUtterance(cleanText);
+          utterance.lang = targetLang;
+          const chosenVoice = pickVoiceForLang(targetLang);
+          if (chosenVoice) {
+            utterance.voice = chosenVoice;
+          }
+
+          utterance.onstart = () => {
+            setStatus(`در حال پخش (${targetLang})...`, 'var(--warm)');
+          };
+
+          utterance.onend = () => {
+            setStatus(state.liveMode ? 'گفت‌وگوی زنده فعال' : 'آماده به کار', 'var(--accent)');
+            if (state.liveMode && !isListening) {
+              startRecognition();
+            }
+          };
+
+          utterance.onerror = (event) => {
+            console.error('SpeechSynthesis error:', event);
+            setStatus('خطا یا بی‌صدایی موتور صوتی', 'var(--danger)');
+            if (targetLang === 'fa-IR' && !hasNativeVoiceForLang('fa-IR')) {
+              showToast('صدای فارسی روی دستگاه نصب نیست؛ زبان آلمانی یا انگلیسی را تست کنید.');
+            } else {
+              showToast('امکان پخش صدا در این لحظه وجود نداشت.');
+            }
+          };
+
+          window.speechSynthesis.speak(utterance);
+        } catch (err) {
+          console.error('Speak exception:', err);
+          setStatus('خطا در پخش صدا', 'var(--danger)');
+          showToast('خطایی هنگام پخش صدا رخ داد.');
+        }
+      }
+
+      function renderLastResponse() {
+        els.lastResponseText.textContent = state.lastResponse || '';
+        els.lastResponseLang.textContent = state.lastResponseLang || state.lang;
+      }
+
+      // Web Speech API Recognition
+      function getSpeechRecognitionClass() {
+        return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+      }
+
+      function startRecognition() {
+        const SpeechRec = getSpeechRecognitionClass();
+        if (!SpeechRec) {
+          showToast('تشخیص گفتار (SpeechRecognition) در این مرورگر در دسترس نیست.');
+          return;
+        }
+
+        if (isListening) return;
+
+        try {
+          recognition = new SpeechRec();
+          recognition.lang = state.lang;
+          recognition.interimResults = true;
+          recognition.continuous = false;
+
+          recognition.onstart = () => {
+            isListening = true;
+            els.micBtnText.textContent = 'در حال گوش دادن...';
+            setStatus(`در حال شنیدن (${state.lang})...`, 'var(--accent)');
+          };
+
+          recognition.onresult = (event) => {
+            let transcript = '';
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              transcript += event.results[i][0].transcript;
+            }
+            els.transcriptPreview.textContent = `تشخیص گفتار: ${transcript}`;
+            els.userInput.value = transcript;
+
+            const lastResult = event.results[event.results.length - 1];
+            if (lastResult && lastResult.isFinal && transcript.trim()) {
+              handleUserMessage(transcript.trim());
+            }
+          };
+
+          recognition.onerror = (event) => {
+            console.error('SpeechRecognition error:', event);
+            isListening = false;
+            els.micBtnText.textContent = 'صحبت صوتی (میکروفون)';
+            setStatus('خطا در میکروفون', 'var(--danger)');
+            if (event.error === 'not-allowed') {
+              showToast('دسترسی میکروفون رد شد. مجوز میکروفون را در مرورگر فعال کنید.');
+            }
+          };
+
+          recognition.onend = () => {
+            isListening = false;
+            els.micBtnText.textContent = 'صحبت صوتی (میکروفون)';
+            if (!('speechSynthesis' in window) || !window.speechSynthesis.speaking) {
+              setStatus(state.liveMode ? 'گفت‌وگوی زنده فعال' : 'آماده به کار', 'var(--accent)');
+            }
+          };
+
+          recognition.start();
+        } catch (err) {
+          console.error('Start recognition failed:', err);
+          isListening = false;
+          els.micBtnText.textContent = 'صحبت صوتی (میکروفون)';
+          showToast('راه‌اندازی میکروفون با خطا مواجه شد.');
+        }
+      }
+
+      function stopRecognition() {
+        if (recognition && isListening) {
+          try {
+            recognition.stop();
+          } catch (err) {
+            console.error('Stop recognition error:', err);
+          }
+        }
+        isListening = false;
+        els.micBtnText.textContent = 'صحبت صوتی (میکروفون)';
+      }
+
+      function handleUserMessage(text) {
+        const cfg = LANG_CONFIG[state.lang] || LANG_CONFIG['fa-IR'];
+        const reply = cfg.defaultReply(text);
+        speakText(reply, state.lang, true);
+      }
+
+      // 5:00 AM Routine Checklist
+      function renderRoutine() {
+        els.routineChecklist.innerHTML = '';
+        state.routine.forEach((item) => {
+          const row = document.createElement('label');
+          row.className = 'subcard p-3 flex items-center gap-3 cursor-pointer text-xs sm:text-sm';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = Boolean(item.done);
+          checkbox.className = 'w-4 h-4 accent-[#1d5c4b] cursor-pointer';
+          checkbox.addEventListener('change', () => {
+            item.done = checkbox.checked;
+            saveState();
+          });
+
+          const span = document.createElement('span');
+          span.textContent = item.text;
+          if (item.done) {
+            span.className = 'line-through opacity-65';
+          }
+
+          row.appendChild(checkbox);
+          row.appendChild(span);
+          els.routineChecklist.appendChild(row);
+        });
+      }
+
+      // Notes CRUD
+      function renderNotes() {
+        els.notesCountBadge.textContent = `${state.notes.length} یادداشت`;
+        els.notesList.innerHTML = '';
+
+        if (!state.notes.length) {
+          const empty = document.createElement('div');
+          empty.className = 'subcard p-4 text-xs sm:text-sm muted-text text-center';
+          empty.textContent = 'هنوز یادداشتی ثبت نشده است. یک واژه، جمله یا نکته مهاجرتی اضافه کنید.';
+          els.notesList.appendChild(empty);
+          return;
+        }
+
+        state.notes.forEach((note) => {
+          const item = document.createElement('div');
+          item.className = 'subcard p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3';
+
+          const info = document.createElement('div');
+          info.className = 'space-y-1';
+
+          const topLine = document.createElement('div');
+          topLine.className = 'flex items-center gap-2';
+
+          const titleEl = document.createElement('span');
+          titleEl.className = 'font-bold text-xs sm:text-sm';
+          titleEl.textContent = note.title || 'بدون عنوان';
+
+          const badgeEl = document.createElement('span');
+          badgeEl.className = 'text-[11px] px-2 py-0.5 rounded-full font-semibold';
+          badgeEl.style.backgroundColor = 'var(--accent-soft)';
+          badgeEl.style.color = 'var(--accent)';
+          badgeEl.textContent = note.lang || 'fa-IR';
+
+          topLine.appendChild(titleEl);
+          topLine.appendChild(badgeEl);
+
+          const bodyEl = document.createElement('p');
+          bodyEl.className = 'text-xs sm:text-sm muted-text';
+          bodyEl.textContent = note.body || '';
+
+          info.appendChild(topLine);
+          info.appendChild(bodyEl);
+
+          const actions = document.createElement('div');
+          actions.className = 'flex items-center gap-2 self-end sm:self-center';
+
+          const speakBtn = document.createElement('button');
+          speakBtn.type = 'button';
+          speakBtn.className = 'btn-secondary px-3 py-1.5 text-xs font-medium';
+          speakBtn.textContent = '🔊 پخش';
+          speakBtn.addEventListener('click', () => {
+            const spoken = `${note.title ? note.title + '. ' : ''}${note.body || ''}`;
+            speakText(spoken, note.lang || state.lang, true);
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn-secondary px-3 py-1.5 text-xs font-medium';
+          delBtn.style.color = 'var(--danger)';
+          delBtn.textContent = 'حذف';
+          delBtn.addEventListener('click', () => {
+            state.notes = state.notes.filter((n) => n.id !== note.id);
+            saveState();
+            renderNotes();
+            showToast('یادداشت حذف شد.');
+          });
+
+          actions.appendChild(speakBtn);
+          actions.appendChild(delBtn);
+
+          item.appendChild(info);
+          item.appendChild(actions);
+          els.notesList.appendChild(item);
+        });
+      }
+
+      // Event Listeners
+      els.startDateInput.addEventListener('change', () => {
+        if (els.startDateInput.value) {
+          state.startDate = els.startDateInput.value;
+          saveState();
+          renderCountdown();
+        }
+      });
+
+      els.nightModeBtn.addEventListener('click', () => {
+        state.nightMode = !state.nightMode;
+        saveState();
+        applyNightMode();
+      });
+
+      els.langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chosen = btn.getAttribute('data-lang');
+          if (LANG_CONFIG[chosen]) {
+            state.lang = chosen;
+            saveState();
+            applyLanguageUI();
+            showToast(`زبان فعال روی ${LANG_CONFIG[chosen].label} تنظیم شد.`);
+          }
+        });
+      });
+
+      els.voiceSelect.addEventListener('change', () => {
+        state.selectedVoiceURI = els.voiceSelect.value;
+        saveState();
+        updateVoiceDiagnostic();
+      });
+
+      els.testVoiceBtn.addEventListener('click', () => {
+        const cfg = LANG_CONFIG[state.lang] || LANG_CONFIG['fa-IR'];
+        speakText(cfg.testSample, state.lang, true);
+      });
+
+      els.replayLastBtn.addEventListener('click', () => {
+        if (!state.lastResponse) {
+          showToast('هنوز پاسخی برای پخش مجدد ثبت نشده است.');
+          return;
+        }
+        speakText(state.lastResponse, state.lastResponseLang || state.lang, false);
+      });
+
+      els.stopSpeechBtn.addEventListener('click', () => {
+        state.liveMode = false;
+        saveState();
+        els.liveModeText.textContent = 'گفت‌وگوی زنده: خاموش';
+        stopRecognition();
+        stopSpeech();
+        showToast('پخش صدا و گفت‌وگوی زنده متوقف شد.');
+      });
+
+      els.routineBtn.addEventListener('click', () => {
+        const cfg = LANG_CONFIG[state.lang] || LANG_CONFIG['fa-IR'];
+        speakText(cfg.routineReminder, state.lang, true);
+      });
+
+      els.speakRoutineBtn.addEventListener('click', () => {
+        const cfg = LANG_CONFIG[state.lang] || LANG_CONFIG['fa-IR'];
+        speakText(cfg.routineReminder, state.lang, true);
+      });
+
+      els.resetRoutineBtn.addEventListener('click', () => {
+        state.routine = state.routine.map((item) => ({ ...item, done: false }));
+        saveState();
+        renderRoutine();
+        showToast('تیک‌های روال ۵ صبح ریست شد.');
+      });
+
+      els.micBtn.addEventListener('click', () => {
+        if (isListening) {
+          stopRecognition();
+          setStatus('آماده به کار', 'var(--accent)');
+        } else {
+          startRecognition();
+        }
+      });
+
+      els.liveModeBtn.addEventListener('click', () => {
+        state.liveMode = !state.liveMode;
+        saveState();
+        els.liveModeText.textContent = state.liveMode ? 'گفت‌وگوی زنده: روشن' : 'گفت‌وگوی زنده: خاموش';
+        if (state.liveMode) {
+          setStatus('گفت‌وگوی زنده فعال', 'var(--accent)');
+          startRecognition();
+        } else {
+          stopRecognition();
+          setStatus('آماده به کار', 'var(--accent)');
+        }
+      });
+
+      els.samplePromptBtn.addEventListener('click', () => {
+        const cfg = LANG_CONFIG[state.lang] || LANG_CONFIG['fa-IR'];
+        els.userInput.value = cfg.practicePrompt;
+        speakText(cfg.practicePrompt, state.lang, true);
+      });
+
+      els.chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = (els.userInput.value || '').trim();
+        if (!text) {
+          showToast('لطفاً ابتدا متنی بنویسید یا با میکروفون صحبت کنید.');
+          return;
+        }
+        handleUserMessage(text);
+      });
+
+      els.noteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = (els.noteTitleInput.value || '').trim();
+        const body = (els.noteBodyInput.value || '').trim();
+        const noteLang = LANG_CONFIG[els.noteLangSelect.value] ? els.noteLangSelect.value : state.lang;
+
+        if (!title && !body) {
+          showToast('حداقل عنوان یا متن یادداشت را وارد کنید.');
+          return;
+        }
+
+        state.notes.unshift({
+          id: 'note_' + Date.now(),
+          title: title || 'یادداشت جدید',
+          body: body,
+          lang: noteLang
+        });
+        saveState();
+        renderNotes();
+
+        els.noteTitleInput.value = '';
+        els.noteBodyInput.value = '';
+        showToast('یادداشت با موفقیت ذخیره شد.');
+      });
+
+      els.toastCloseBtn.addEventListener('click', () => {
+        els.toastBanner.classList.add('hidden');
+      });
+
+      // Initialize
+      applyNightMode();
+      renderCountdown();
+      applyLanguageUI();
+      renderRoutine();
+      renderLastResponse();
+      renderNotes();
+      els.liveModeText.textContent = state.liveMode ? 'گفت‌وگوی زنده: روشن' : 'گفت‌وگوی زنده: خاموش';
+
+      if ('speechSynthesis' in window) {
+        refreshVoices();
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      } else {
+        updateVoiceDiagnostic();
+      }
+    })();
+  </script>
+</body>
+</html>
